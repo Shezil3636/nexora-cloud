@@ -1,0 +1,29 @@
+import { initials } from '@/utils/format'
+import { cn } from '@/utils/cn'
+
+interface AvatarProps {
+  name: string
+  color?: string
+  size?: 'sm' | 'md' | 'lg'
+}
+
+const sizes = {
+  sm: 'w-7 h-7 text-[10px]',
+  md: 'w-9 h-9 text-xs',
+  lg: 'w-12 h-12 text-sm',
+}
+
+export function Avatar({ name, color = 'bg-brand-500', size = 'md' }: AvatarProps) {
+  return (
+    <div
+      className={cn(
+        'rounded-full flex items-center justify-center font-semibold text-white shrink-0',
+        color,
+        sizes[size]
+      )}
+      title={name}
+    >
+      {initials(name)}
+    </div>
+  )
+}
